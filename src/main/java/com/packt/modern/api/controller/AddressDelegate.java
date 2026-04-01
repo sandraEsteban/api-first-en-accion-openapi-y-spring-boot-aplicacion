@@ -5,8 +5,6 @@ import static org.springframework.http.ResponseEntity.notFound;
 import static org.springframework.http.ResponseEntity.ok;
 import static org.springframework.http.ResponseEntity.status;
 
-import com.packt.modern.api.AddressApiDelegate;
-import com.packt.modern.api.entity.RoleEnum.Const;
 import com.packt.modern.api.hateoas.AddressRepresentationModelAssembler;
 import com.packt.modern.api.model.AddAddressReq;
 import com.packt.modern.api.model.Address;
@@ -15,6 +13,7 @@ import java.util.List;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
@@ -23,16 +22,11 @@ import org.springframework.stereotype.Service;
  * @project : Chapter06 - Modern API Development with Spring and Spring Boot
  **/
 @Service
+@RequiredArgsConstructor
 public class AddressDelegate implements AddressApiDelegate {
 
   private final AddressRepresentationModelAssembler assembler;
-  private AddressService service;
-
-  public AddressDelegate(AddressService addressService,
-      AddressRepresentationModelAssembler assembler) {
-    this.service = addressService;
-    this.assembler = assembler;
-  }
+  private final AddressService service;
 
   @Override
   public ResponseEntity<Address> createAddress(@Valid AddAddressReq addAddressReq) {
@@ -40,7 +34,6 @@ public class AddressDelegate implements AddressApiDelegate {
         .map(assembler::toModel).get());
   }
 
-  @PreAuthorize("hasRole('" + Const.ADMIN + "')")
   @Override
   public ResponseEntity<Void> deleteAddressesById(String id) {
     service.deleteAddressesById(id);

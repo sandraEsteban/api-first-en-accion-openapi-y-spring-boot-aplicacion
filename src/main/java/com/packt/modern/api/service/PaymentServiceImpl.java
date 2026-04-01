@@ -8,6 +8,7 @@ import java.util.Optional;
 import java.util.UUID;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 /**
@@ -15,15 +16,11 @@ import org.springframework.stereotype.Service;
  * @project : Chapter06 - Modern API Development with Spring and Spring Boot
  **/
 @Service
+@RequiredArgsConstructor
 public class PaymentServiceImpl implements PaymentService {
 
-  private PaymentRepository repository;
-  private OrderRepository orderRepo;
-
-  public PaymentServiceImpl(PaymentRepository repository, OrderRepository orderRepo) {
-    this.repository = repository;
-    this.orderRepo = orderRepo;
-  }
+  private final PaymentRepository repository;
+  private final OrderRepository orderRepo;
 
   @Override
   public Optional<AuthorizationEntity> authorize(@Valid PaymentReq paymentReq) {

@@ -2,12 +2,12 @@ package com.packt.modern.api.controller;
 
 import static org.springframework.http.ResponseEntity.ok;
 
-import com.packt.modern.api.ProductApiDelegate;
-import com.packt.modern.api.model.Product;
 import com.packt.modern.api.hateoas.ProductRepresentationModelAssembler;
+import com.packt.modern.api.model.Product;
 import com.packt.modern.api.service.ProductService;
 import java.util.List;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
@@ -16,15 +16,11 @@ import org.springframework.stereotype.Service;
  * @project : Chapter06 - Modern API Development with Spring and Spring Boot
  **/
 @Service
+@RequiredArgsConstructor
 public class ProductDelegate implements ProductApiDelegate {
 
-  private ProductService service;
+  private final ProductService service;
   private final ProductRepresentationModelAssembler assembler;
-
-  public ProductDelegate(ProductService service, ProductRepresentationModelAssembler assembler) {
-    this.service = service;
-    this.assembler = assembler;
-  }
 
   @Override
   public ResponseEntity<Product> getProduct(String id) {

@@ -4,7 +4,6 @@ import static org.springframework.http.ResponseEntity.accepted;
 import static org.springframework.http.ResponseEntity.notFound;
 import static org.springframework.http.ResponseEntity.ok;
 
-import com.packt.modern.api.CustomerApi;
 import com.packt.modern.api.hateoas.AddressRepresentationModelAssembler;
 import com.packt.modern.api.hateoas.CardRepresentationModelAssembler;
 import com.packt.modern.api.hateoas.UserRepresentationModelAssembler;
@@ -13,29 +12,22 @@ import com.packt.modern.api.model.Card;
 import com.packt.modern.api.model.User;
 import com.packt.modern.api.service.UserService;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Service;
 
 /**
  * @author : github.com/sharmasourabh
  * @project : Chapter06 - Modern API Development with Spring and Spring Boot
  **/
-@RestController
-public class CustomerController implements CustomerApi {
+@Service
+@RequiredArgsConstructor
+public class CustomerDelegate implements CustomerApiDelegate {
 
   private final UserRepresentationModelAssembler assembler;
   private final AddressRepresentationModelAssembler addrAssembler;
   private final CardRepresentationModelAssembler cardAssembler;
-  private UserService service;
-
-  public CustomerController(UserService service, UserRepresentationModelAssembler assembler,
-      AddressRepresentationModelAssembler addrAssembler,
-      CardRepresentationModelAssembler cardAssembler) {
-    this.service = service;
-    this.assembler = assembler;
-    this.addrAssembler = addrAssembler;
-    this.cardAssembler = cardAssembler;
-  }
+  private final UserService service;
 
   @Override
   public ResponseEntity<Void> deleteCustomerById(String id) {

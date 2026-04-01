@@ -104,7 +104,8 @@ public class SecurityConfig {
             .requestMatchers(HttpMethod.POST, REFRESH_URL).permitAll()
             .requestMatchers(HttpMethod.GET, PRODUCTS_URL).permitAll()
             .requestMatchers(new AntPathRequestMatcher(H2_URL_PREFIX + "/**")).permitAll()
-            .requestMatchers(HttpMethod.POST, "/api/v1/addresses/**").hasAuthority(RoleEnum.ADMIN.getAuthority())
+            .requestMatchers(HttpMethod.POST, "/api/v1/addresses/**").hasAuthority(RoleEnum.Const.ADMIN)
+            .requestMatchers(HttpMethod.DELETE, "/api/v1/addresses/**").hasAuthority(RoleEnum.Const.ADMIN)
             .anyRequest().authenticated()
         )
         .oauth2ResourceServer(oauth2ResourceServer -> oauth2ResourceServer.jwt(

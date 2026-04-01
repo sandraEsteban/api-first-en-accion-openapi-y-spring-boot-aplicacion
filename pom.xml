@@ -114,7 +114,7 @@
             <plugin>
                 <groupId>org.openapitools</groupId>
                 <artifactId>openapi-generator-maven-plugin</artifactId>
-                <version>7.1.0</version>
+                <version>${openapi-generator.version}</version>
                 <executions>
                     <execution>
                         <goals>
@@ -134,10 +134,14 @@
                                 <delegatePattern>true</delegatePattern>
                                 <useBeanValidation>true</useBeanValidation>
                                 <dateLibrary>java8</dateLibrary>
+                                <generateModels>true</generateModels>
+                                <modelsToGenerate>RefreshToken,SignedInUser</modelsToGenerate>
                                 <serializableModel>true</serializableModel>
                                 <hateoas>true</hateoas>
                                 <useTags>true</useTags>
                                 <documentationProvider>none</documentationProvider>
+                                <apiPackage>com.packt.modern.api.controller</apiPackage>
+                                <modelPackage>com.packt.modern.api.model</modelPackage>
                             </configOptions>
                         </configuration>
                     </execution>

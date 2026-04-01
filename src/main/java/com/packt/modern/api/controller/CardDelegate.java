@@ -5,31 +5,27 @@ import static org.springframework.http.ResponseEntity.notFound;
 import static org.springframework.http.ResponseEntity.ok;
 import static org.springframework.http.ResponseEntity.status;
 
-import com.packt.modern.api.CardApi;
 import com.packt.modern.api.hateoas.CardRepresentationModelAssembler;
 import com.packt.modern.api.model.AddCardReq;
 import com.packt.modern.api.model.Card;
 import com.packt.modern.api.service.CardService;
 import java.util.List;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Service;
 
 /**
  * @author : github.com/sharmasourabh
  * @project : Chapter06 - Modern API Development with Spring and Spring Boot
  **/
-@RestController
-public class CardController implements CardApi {
+@Service
+@RequiredArgsConstructor
+public class CardDelegate implements CardApiDelegate {
 
-  private CardService service;
+  private final CardService service;
   private final CardRepresentationModelAssembler assembler;
-
-  public CardController(CardService service, CardRepresentationModelAssembler assembler) {
-    this.service = service;
-    this.assembler = assembler;
-  }
 
   @Override
   public ResponseEntity<Void> deleteCardById(String id) {

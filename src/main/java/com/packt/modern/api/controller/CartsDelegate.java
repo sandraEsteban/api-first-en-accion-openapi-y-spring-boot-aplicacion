@@ -3,33 +3,29 @@ package com.packt.modern.api.controller;
 import static org.springframework.http.ResponseEntity.accepted;
 import static org.springframework.http.ResponseEntity.ok;
 
-import com.packt.modern.api.CartApi;
 import com.packt.modern.api.hateoas.CartRepresentationModelAssembler;
 import com.packt.modern.api.model.Cart;
 import com.packt.modern.api.model.Item;
 import com.packt.modern.api.service.CartService;
 import java.util.List;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Service;
 
 /**
  * @author : github.com/sharmasourabh
  * @project : Chapter06 - Modern API Development with Spring and Spring Boot
  **/
-@RestController
-public class CartsController implements CartApi {
+@Service
+@RequiredArgsConstructor
+public class CartsDelegate implements CartApiDelegate {
 
-  private static final Logger log = LoggerFactory.getLogger(CartsController.class);
-  private CartService service;
+  private static final Logger log = LoggerFactory.getLogger(CartsDelegate.class);
+  private final CartService service;
   private final CartRepresentationModelAssembler assembler;
-
-  public CartsController(CartService service, CartRepresentationModelAssembler assembler) {
-    this.service = service;
-    this.assembler = assembler;
-  }
 
   @Override
   public ResponseEntity<List<Item>> addCartItemsByCustomerId(String customerId, @Valid Item item) {

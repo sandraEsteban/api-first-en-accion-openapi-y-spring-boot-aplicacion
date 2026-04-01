@@ -4,7 +4,7 @@ import static java.util.stream.Collectors.toList;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 
-import com.packt.modern.api.controller.CartsController;
+import com.packt.modern.api.controller.CartsDelegate;
 import com.packt.modern.api.entity.CartEntity;
 import com.packt.modern.api.model.Cart;
 import com.packt.modern.api.service.ItemService;
@@ -31,7 +31,7 @@ public class CartRepresentationModelAssembler extends
    * resource type.
    */
   public CartRepresentationModelAssembler(ItemService itemService) {
-    super(CartsController.class, Cart.class);
+    super(CartsDelegate.class, Cart.class);
     this.itemService = itemService;
   }
 
@@ -47,8 +47,8 @@ public class CartRepresentationModelAssembler extends
     Cart resource = new Cart();
     BeanUtils.copyProperties(entity, resource);
     resource.id(cid).customerId(uid).items(itemService.toModelList(entity.getItems()));
-    resource.add(linkTo(methodOn(CartsController.class).getCartByCustomerId(uid)).withSelfRel());
-    resource.add(linkTo(methodOn(CartsController.class).getCartItemsByCustomerId(uid.toString()))
+    resource.add(linkTo(methodOn(CartsDelegate.class).getCartByCustomerId(uid)).withSelfRel());
+    resource.add(linkTo(methodOn(CartsDelegate.class).getCartItemsByCustomerId(uid.toString()))
         .withRel("cart-items"));
     return resource;
   }

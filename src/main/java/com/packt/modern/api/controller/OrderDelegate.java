@@ -3,7 +3,6 @@ package com.packt.modern.api.controller;
 import static org.springframework.http.ResponseEntity.notFound;
 import static org.springframework.http.ResponseEntity.ok;
 
-import com.packt.modern.api.OrderApiDelegate;
 import com.packt.modern.api.hateoas.OrderRepresentationModelAssembler;
 import com.packt.modern.api.model.NewOrder;
 import com.packt.modern.api.model.Order;
