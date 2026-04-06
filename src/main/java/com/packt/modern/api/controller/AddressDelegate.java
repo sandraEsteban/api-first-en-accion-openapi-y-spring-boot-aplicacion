@@ -14,7 +14,6 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
 /**
@@ -29,6 +28,12 @@ public class AddressDelegate implements AddressApiDelegate {
   private final AddressService service;
 
   @Override
+  public ResponseEntity<Address> getAddressesById(String id) {
+    return service.getAddressesById(id).map(assembler::toModel)
+        .map(ResponseEntity::ok).orElse(notFound().build());
+  }
+
+  @Override
   public ResponseEntity<Address> createAddress(@Valid AddAddressReq addAddressReq) {
     return status(HttpStatus.CREATED).body(service.createAddress(addAddressReq)
         .map(assembler::toModel).get());
@@ -40,11 +45,6 @@ public class AddressDelegate implements AddressApiDelegate {
     return accepted().build();
   }
 
-  @Override
-  public ResponseEntity<Address> getAddressesById(String id) {
-    return service.getAddressesById(id).map(assembler::toModel)
-        .map(ResponseEntity::ok).orElse(notFound().build());
-  }
 
   @Override
   public ResponseEntity<List<Address>> getAllAddresses() {
