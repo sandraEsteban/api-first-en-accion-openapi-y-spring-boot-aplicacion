@@ -16,7 +16,7 @@ import jakarta.persistence.Table;
  * @project : Chapter06 - Modern API Development with Spring and Spring Boot
  **/
 @Entity
-@Table(name = "authorization")
+@Table(name = "\"authorization\"")
 public class AuthorizationEntity {
 
   @Id

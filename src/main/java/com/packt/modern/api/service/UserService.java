@@ -3,9 +3,6 @@ package com.packt.modern.api.service;
 import com.packt.modern.api.entity.AddressEntity;
 import com.packt.modern.api.entity.CardEntity;
 import com.packt.modern.api.entity.UserEntity;
-import com.packt.modern.api.model.RefreshToken;
-import com.packt.modern.api.model.SignedInUser;
-import com.packt.modern.api.model.User;
 import java.util.Optional;
 
 /**
@@ -24,13 +21,5 @@ public interface UserService {
 
   Optional<UserEntity> getCustomerById(String id);
 
-  Optional<SignedInUser> createUser(User user);
-
   UserEntity findUserByUsername(String username);
-
-  SignedInUser getSignedInUser(UserEntity userEntity);
-
-  Optional<SignedInUser> getAccessToken(RefreshToken refreshToken);
-
-  void removeRefreshToken(RefreshToken refreshToken);
 }

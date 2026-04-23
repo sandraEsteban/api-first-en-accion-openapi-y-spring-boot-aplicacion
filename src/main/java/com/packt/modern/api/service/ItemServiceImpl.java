@@ -1,10 +1,8 @@
 package com.packt.modern.api.service;
 
-import static java.util.stream.Collectors.toList;
-
 import com.packt.modern.api.entity.ItemEntity;
 import com.packt.modern.api.entity.ProductEntity;
-import com.packt.modern.api.model.Item;
+import com.packt.modern.openapi.api.model.Item;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
@@ -21,7 +19,8 @@ public class ItemServiceImpl implements ItemService {
   @Override
   public ItemEntity toEntity(Item m) {
     ItemEntity e = new ItemEntity();
-    e.setProduct(new ProductEntity().setId(UUID.fromString(m.getId()))).setPrice(m.getUnitPrice())
+    e.setProduct(new ProductEntity().setId(UUID.fromString(m.getId()))).setPrice(
+            m.getUnitPrice())
         .setQuantity(m.getQuantity());
     return e;
   }
@@ -31,7 +30,7 @@ public class ItemServiceImpl implements ItemService {
     if (Objects.isNull(items)) {
       return Collections.emptyList();
     }
-    return items.stream().map(m -> toEntity(m)).collect(toList());
+    return items.stream().map(this::toEntity).toList();
   }
 
   @Override
@@ -48,6 +47,6 @@ public class ItemServiceImpl implements ItemService {
     if (Objects.isNull(items)) {
       return Collections.emptyList();
     }
-    return items.stream().map(e -> toModel(e)).collect(toList());
+    return items.stream().map(this::toModel).toList();
   }
 }

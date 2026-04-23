@@ -1,7 +1,7 @@
 package com.packt.modern.api.service;
 
 import com.packt.modern.api.entity.CartEntity;
-import com.packt.modern.api.model.Item;
+import com.packt.modern.openapi.api.model.Item;
 import java.util.List;
 import jakarta.validation.Valid;
 

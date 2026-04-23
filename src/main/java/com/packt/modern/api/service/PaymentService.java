@@ -1,7 +1,7 @@
 package com.packt.modern.api.service;
 
 import com.packt.modern.api.entity.AuthorizationEntity;
-import com.packt.modern.api.model.PaymentReq;
+import com.packt.modern.openapi.api.model.PaymentReq;
 import java.util.Optional;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;

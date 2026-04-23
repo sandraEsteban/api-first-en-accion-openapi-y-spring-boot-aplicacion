@@ -2,8 +2,8 @@ package com.packt.modern.api.service;
 
 import com.packt.modern.api.entity.AddressEntity;
 import com.packt.modern.api.exception.ResourceNotFoundException;
-import com.packt.modern.api.model.AddAddressReq;
 import com.packt.modern.api.repository.AddressRepository;
+import com.packt.modern.openapi.api.model.AddAddressReq;
 import java.util.Optional;
 import java.util.UUID;
 import org.springframework.stereotype.Service;

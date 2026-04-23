@@ -1,21 +1,22 @@
-package com.packt.modern.api.controller;
+package com.packt.modern.api.delegate;
 
 import static org.springframework.http.ResponseEntity.ok;
 
 import com.packt.modern.api.hateoas.ProductRepresentationModelAssembler;
-import com.packt.modern.api.model.Product;
 import com.packt.modern.api.service.ProductService;
+import com.packt.modern.openapi.api.ProductApiDelegate;
+import com.packt.modern.openapi.api.model.Product;
 import java.util.List;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
 /**
  * @author : github.com/sharmasourabh
  * @project : Chapter06 - Modern API Development with Spring and Spring Boot
  **/
-@Service
+@Component
 @RequiredArgsConstructor
 public class ProductDelegate implements ProductApiDelegate {
 

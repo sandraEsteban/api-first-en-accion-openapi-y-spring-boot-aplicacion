@@ -2,14 +2,17 @@ openapi: 3.0.3
 info:
   title: Sample Ecommerce App
   description: >
-    'This is a ***sample ecommerce app API***.  You can find out more about Swagger at [swagger.io](http://swagger.io).
-    Description supports markdown markup. For example, you can use the `inline code` using back ticks.'
-  termsOfService: https://github.com/PacktPublishing/Modern-API-Development-with-Spring-and-Spring-Boot/blob/master/LICENSE
+    'This is a ***sample ecommerce app API***.  You can find out more about
+    Swagger at [swagger.io](http://swagger.io). Description supports markdown
+    markup. For example, you can use the `inline code` using back ticks.'
+  termsOfService: >-
+    https://github.com/PacktPublishing/Modern-API-Development-with-Spring-and-Spring-Boot/blob/master/LICENSE
   contact:
     email: support@packtpub.com
   license:
     name: MIT
-    url: https://github.com/PacktPublishing/Modern-API-Development-with-Spring-and-Spring-Boot/blob/master/LICENSE
+    url: >-
+      https://github.com/PacktPublishing/Modern-API-Development-with-Spring-and-Spring-Boot/blob/master/LICENSE
   version: 1.0.0
 externalDocs:
   description: Any document link you want to generate along with API.
@@ -34,9 +37,8 @@ tags:
     description: Operations about shippings
   - name: product
     description: Operations about products
-  - name: user
-    description: Operations about signup, signin and so on
-
+  - name: card
+    description: Operations about cards
 paths:
   /api/v1/carts/{customerId}:
     get:
@@ -53,7 +55,7 @@ paths:
           schema:
             type: string
       responses:
-        200:
+        '200':
           description: successful operation
           content:
             application/xml:
@@ -62,9 +64,9 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Cart'
-        404:
+        '404':
           description: Given customer ID doesn't exist
-          content: { }
+          content: {}
     delete:
       tags:
         - cart
@@ -79,11 +81,11 @@ paths:
           schema:
             type: string
       responses:
-        204:
+        '204':
           description: successful operation
-        404:
+        '404':
           description: Given customer ID doesn't exist
-          content: { }
+          content: {}
   /api/v1/carts/{customerId}/items:
     get:
       tags:
@@ -99,7 +101,7 @@ paths:
           schema:
             type: string
       responses:
-        200:
+        '200':
           description: successful operation
           content:
             application/xml:
@@ -112,14 +114,16 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Item'
-        404:
+        '404':
           description: Given customer ID doesn't exist
-          content: { }
+          content: {}
     post:
       tags:
         - cart
       summary: Adds an item in shopping cart
-      description: Adds an item to the shopping cart if it doesn't already exist, or increment quantity by the specified number of items if it does.
+      description: >-
+        Adds an item to the shopping cart if it doesn't already exist, or
+        increment quantity by the specified number of items if it does.
       operationId: addCartItemsByCustomerId
       parameters:
         - name: customerId
@@ -138,7 +142,7 @@ paths:
             schema:
               $ref: '#/components/schemas/Item'
       responses:
-        201:
+        '201':
           description: Item added successfully
           content:
             application/xml:
@@ -151,14 +155,16 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Item'
-        404:
+        '404':
           description: Given customer ID doesn't exist
-          content: { }
+          content: {}
     put:
       tags:
         - cart
       summary: Replace/add an item in shopping cart
-      description: Adds an item to the shopping cart if it doesn't already exist, or replace with given item if it does.
+      description: >-
+        Adds an item to the shopping cart if it doesn't already exist, or
+        replace with given item if it does.
       operationId: addOrReplaceItemsByCustomerId
       parameters:
         - name: customerId
@@ -177,7 +183,7 @@ paths:
             schema:
               $ref: '#/components/schemas/Item'
       responses:
-        201:
+        '201':
           description: Item added successfully
           content:
             application/xml:
@@ -190,9 +196,9 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Item'
-        404:
+        '404':
           description: Given customer ID doesn't exist
-          content: { }
+          content: {}
   /api/v1/carts/{customerId}/items/{itemId}:
     get:
       tags:
@@ -214,7 +220,7 @@ paths:
           schema:
             type: string
       responses:
-        200:
+        '200':
           description: If item exists in cart
           content:
             application/xml:
@@ -223,9 +229,9 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Item'
-        404:
+        '404':
           description: Given item (product) ID doesn't exist
-          content: { }
+          content: {}
     delete:
       tags:
         - cart
@@ -246,8 +252,12 @@ paths:
           schema:
             type: string
       responses:
-        202:
-          description: Accepts the request, regardless of whether the specified item exists in the cart or not.
+        '202':
+          description: >-
+            Accepts the request, regardless of whether the specified item exists
+            in the cart or not.
+        '404':
+          description: Item (product) or customer ID doesn't exist
   /api/v1/orders:
     post:
       tags:
@@ -265,18 +275,18 @@ paths:
             schema:
               $ref: '#/components/schemas/NewOrder'
       responses:
-        201:
+        '201':
           description: Order added successfully
           content:
             application/xml:
               schema:
-                $ref: '#/components/schemas/Order'
+                $ref: '#/components/schemas/NewOrder'
             application/json:
               schema:
                 $ref: '#/components/schemas/Order'
-        406:
+        '406':
           description: If payment is not authorized.
-          content: { }
+          content: {}
     get:
       tags:
         - order
@@ -291,7 +301,7 @@ paths:
           schema:
             type: string
       responses:
-        200:
+        '200':
           description: If order exists.
           content:
             application/xml:
@@ -304,14 +314,14 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Order'
-        404:
+        '404':
           description: Order doesn't exist for given user.
-          content: { }
+          content: {}
   /api/v1/orders/{id}:
     get:
       tags:
         - order
-      summary: Returns the order of given order ID
+      summary: Returns the order of given order id
       description: Returns orders of given order ID
       operationId: getByOrderId
       parameters:
@@ -322,7 +332,7 @@ paths:
           schema:
             type: string
       responses:
-        200:
+        '200':
           description: If order exists.
           content:
             application/xml:
@@ -331,9 +341,9 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Order'
-        404:
+        '404':
           description: Order doesn't exist for given user.
-          content: { }
+          content: {}
   /api/v1/customers:
     get:
       tags:
@@ -342,7 +352,7 @@ paths:
       description: Returns all customers, or empty collection if no use found
       operationId: getAllCustomers
       responses:
-        200:
+        '200':
           description: For successful fetch.
           content:
             application/xml:
@@ -355,6 +365,8 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/User'
+        '400':
+          description: Bad request
   /api/v1/customers/{id}:
     get:
       tags:
@@ -370,7 +382,7 @@ paths:
           schema:
             type: string
       responses:
-        200:
+        '200':
           description: For successful fetch.
           content:
             application/xml:
@@ -379,6 +391,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/User'
+        '404':
+          description: Customer Identifier not found
     delete:
       tags:
         - customer
@@ -393,9 +407,11 @@ paths:
           schema:
             type: string
       responses:
-        202:
+        '202':
           description: Request accepted, returns this status even if user does not exist
-          content: { }
+          content: {}
+        '404':
+          description: Customer Identifier doesn't exist
   /api/v1/customers/{id}/cards:
     get:
       tags:
@@ -411,7 +427,7 @@ paths:
           schema:
             type: string
       responses:
-        200:
+        '200':
           description: For successful fetch.
           content:
             application/xml:
@@ -420,6 +436,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Card'
+        '404':
+          description: Customer Identifier doesn't exist
   /api/v1/customers/{id}/addresses:
     get:
       tags:
@@ -435,7 +453,7 @@ paths:
           schema:
             type: string
       responses:
-        200:
+        '200':
           description: For successful fetch.
           content:
             application/xml:
@@ -445,7 +463,11 @@ paths:
                   $ref: '#/components/schemas/Address'
             application/json:
               schema:
-                $ref: '#/components/schemas/Address'
+                type: array
+                items:
+                  $ref: '#/components/schemas/Address'
+        '404':
+          description: Customer Identifier doesn't exist
   /api/v1/addresses:
     get:
       tags:
@@ -454,7 +476,7 @@ paths:
       description: Returns all user's addresses, else empty collection
       operationId: getAllAddresses
       responses:
-        200:
+        '200':
           description: For successful fetch.
           content:
             application/xml:
@@ -467,6 +489,8 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Address'
+        '400':
+          description: Bad request
     post:
       tags:
         - address
@@ -482,7 +506,7 @@ paths:
             schema:
               $ref: '#/components/schemas/AddAddressReq'
       responses:
-        200:
+        '200':
           description: For successful fetch.
           content:
             application/xml:
@@ -491,6 +515,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Address'
+        '404':
+          description: User identifier doesn't exist
   /api/v1/addresses/{id}:
     get:
       tags:
@@ -506,15 +532,14 @@ paths:
           schema:
             type: string
       responses:
-        200:
-          description: For successful fetch.
+        '200':
+          description: OK
           content:
-            application/xml:
-              schema:
-                $ref: '#/components/schemas/Address'
             application/json:
               schema:
                 $ref: '#/components/schemas/Address'
+        '404':
+          description: Address identifier doesn't exist
     delete:
       tags:
         - address
@@ -529,9 +554,13 @@ paths:
           schema:
             type: string
       responses:
-        202:
-          description: Accepts the deletion request and perform deletion. If ID does not exist, does nothing.
-          content: { }
+        '202':
+          description: >-
+            Accepts the deletion request and perform deletion. If ID does not
+            exist, does nothing.
+          content: {}
+        '404':
+          description: Address Identifier doesn't exist
   /api/v1/cards:
     get:
       tags:
@@ -540,7 +569,7 @@ paths:
       description: Returns all user's cards, else empty collection
       operationId: getAllCards
       responses:
-        200:
+        '200':
           description: For successful fetch.
           content:
             application/xml:
@@ -553,6 +582,8 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Card'
+        '400':
+          description: Bad Request
     post:
       tags:
         - card
@@ -568,7 +599,7 @@ paths:
             schema:
               $ref: '#/components/schemas/AddCardReq'
       responses:
-        200:
+        '200':
           description: For successful fetch.
           content:
             application/xml:
@@ -577,6 +608,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Card'
+        '404':
+          description: Order identifier doesn't exist
   /api/v1/cards/{id}:
     get:
       tags:
@@ -592,7 +625,7 @@ paths:
           schema:
             type: string
       responses:
-        200:
+        '200':
           description: For successful fetch.
           content:
             application/xml:
@@ -601,6 +634,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Card'
+        '404':
+          description: Card identifier doesn't exist
     delete:
       tags:
         - card
@@ -615,9 +650,13 @@ paths:
           schema:
             type: string
       responses:
-        202:
-          description: Accepts the deletion request and perform deletion. If ID does not exist, does nothing.
-          content: { }
+        '202':
+          description: >-
+            Accepts the deletion request and perform deletion. If ID does not
+            exist, does nothing.
+          content: {}
+        '404':
+          description: Card identifier doesn't exist
   /api/v1/payments:
     post:
       tags:
@@ -634,7 +673,7 @@ paths:
             schema:
               $ref: '#/components/schemas/PaymentReq'
       responses:
-        200:
+        '200':
           description: For successful fetch.
           content:
             application/xml:
@@ -643,6 +682,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Authorization'
+        '404':
+          description: Order Identifier doesn't exist
     get:
       tags:
         - payment
@@ -657,7 +698,7 @@ paths:
           schema:
             type: string
       responses:
-        200:
+        '200':
           description: For successful fetch.
           content:
             application/xml:
@@ -666,10 +707,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Authorization'
+        '404':
+          description: Order Identifier doesn't exist
   /api/v1/shipping:
     post:
       tags:
-        - shipping
+        - shipment
       summary: Ship the specified shipping request
       description: Ship the specified shipping request
       operationId: shipOrder
@@ -682,7 +725,7 @@ paths:
             schema:
               $ref: '#/components/schemas/ShippingReq'
       responses:
-        201:
+        '200':
           description: For successful fetch.
           content:
             application/xml:
@@ -691,33 +734,33 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Authorization'
+        '404':
+          description: Order identifier doesn't exist
     get:
       tags:
         - shipment
-      summary: Return the Shipment
+      summary: Return the shipment
       description: Return the Shipment for the specified order
       operationId: getShipmentByOrderId
       parameters:
-        - name: id
-          in: path
+        - name: orderId
+          in: query
           description: Order Identifier
           required: true
           schema:
             type: string
       responses:
-        200:
+        '200':
           description: For successful fetch.
           content:
             application/xml:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Shipment'
+                $ref: '#/components/schemas/Shipment'
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Shipment'
+                $ref: '#/components/schemas/Shipment'
+        '400':
+          description: Order identifier doesn't exist
   /api/v1/products:
     get:
       tags:
@@ -755,7 +798,7 @@ paths:
             format: int32
             default: 10
       responses:
-        200:
+        '200':
           description: For successful fetch.
           content:
             application/xml:
@@ -768,6 +811,8 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Product'
+        '400':
+          description: Invalid query parameters
   /api/v1/products/{id}:
     get:
       tags:
@@ -783,7 +828,7 @@ paths:
           schema:
             type: string
       responses:
-        200:
+        '200':
           description: For successful fetch.
           content:
             application/xml:
@@ -792,98 +837,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Product'
-  /api/v1/users:
-    post:
-      tags:
-        - user
-      summary: Signup the a new customer (user)
-      description: Creates a new customer (user), who can login and do the shopping.
-      operationId: signUp
-      requestBody:
-        content:
-          application/xml:
-            schema:
-              $ref: '#/components/schemas/User'
-          application/json:
-            schema:
-              $ref: '#/components/schemas/User'
-      responses:
-        201:
-          description: For successful user creation.
-          content:
-            application/xml:
-              schema:
-                $ref: '#/components/schemas/SignedInUser'
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SignedInUser'
-  /api/v1/auth/token:
-    post:
-      tags:
-        - user
-      summary: Signin the customer (user)
-      description: Signin the customer (user) that generates the JWT (access token) and refresh token, which can be used for accessing APIs.
-      operationId: signIn
-      requestBody:
-        content:
-          application/xml:
-            schema:
-              $ref: '#/components/schemas/SignInReq'
-          application/json:
-            schema:
-              $ref: '#/components/schemas/SignInReq'
-      responses:
-        200:
-          description: For user sign-in. Once successful, user receives the access and refresh token.
-          content:
-            application/xml:
-              schema:
-                $ref: '#/components/schemas/SignedInUser'
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SignedInUser'
-    delete:
-      tags:
-        - user
-      summary: Signouts the customer (user)
-      description: Signouts the customer (user). It removes the refresh token from DB. Last issued JWT should be removed from client end that if not removed last for given expiration time.
-      operationId: signOut
-      requestBody:
-        content:
-          application/xml:
-            schema:
-              $ref: '#/components/schemas/RefreshToken'
-          application/json:
-            schema:
-              $ref: '#/components/schemas/RefreshToken'
-      responses:
-        202:
-          description: Accepts the request for logout.
-  /api/v1/auth/token/refresh:
-    post:
-      tags:
-        - user
-      summary: Provides new JWT based on valid refresh token.
-      description: Provides new JWT based on valid refresh token.
-      operationId: getAccessToken
-      requestBody:
-        content:
-          application/xml:
-            schema:
-              $ref: '#/components/schemas/RefreshToken'
-          application/json:
-            schema:
-              $ref: '#/components/schemas/RefreshToken'
-      responses:
-        200:
-          description: For successful operation.
-          content:
-            application/xml:
-              schema:
-                $ref: '#/components/schemas/SignedInUser'
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SignedInUser'
+        '404':
+          description: Product identifier doesn't exist
 components:
   schemas:
     Cart:
@@ -893,9 +848,11 @@ components:
         id:
           description: Cart Identifier
           type: string
+          example: 618ffaff-cbcd-48d4-8848-a15601e6725b
         customerId:
           description: Id of the customer who possesses the cart
           type: string
+          example: 999-999-999-999
         items:
           description: Collection of items in cart.
           type: array
@@ -908,22 +865,39 @@ components:
         id:
           description: Item Identifier
           type: string
+          example: a7384042-e4aa-4c93-85ae-31a346dad704
         name:
           description: Item name
           type: string
+          example: Influence
         description:
           description: Item description
           type: string
+          example: Influence - Psychology of Persuasion. By Robert B. Cialdini Ph.D.
         imageUrl:
           description: Item image URL
           type: string
+          example: /images/Influence.jpeg
         quantity:
           description: The item quantity
           type: integer
           format: int32
+          example: 1
         unitPrice:
           description: The item's price per unit
-          type: BigDecimal
+          type: number
+          format: decimal
+          example: 99.99
+    StatusEnum:
+      type: string
+      description: Order Status
+      enum:
+        - CREATED
+        - PAID
+        - SHIPPED
+        - PAYMENT_FAILED
+        - SHIPMENT_FAILED
+        - COMPLETED
     Order:
       description: Represents an order
       type: object
@@ -931,6 +905,7 @@ components:
         id:
           description: Order identifier
           type: string
+          example: a7384042-e4aa-4c93-85ae-31a346dad704
         customer:
           $ref: '#/components/schemas/User'
         address:
@@ -941,6 +916,7 @@ components:
           description: Order's data and time details
           type: string
           format: date-time
+          example: '2026-04-13T23:20:50.52Z'
         items:
           description: Collection of order items.
           type: array
@@ -948,21 +924,15 @@ components:
             $ref: '#/components/schemas/Item'
         total:
           description: Order total
-          type: BigDecimal
+          type: number
+          format: decimal
+          example: 38.14
         payment:
           $ref: '#/components/schemas/Payment'
         shipment:
           $ref: '#/components/schemas/Shipment'
         status:
-          description: Order Status
-          type: string
-          enum:
-            - CREATED
-            - PAID
-            - SHIPPED
-            - PAYMENT_FAILED
-            - SHIPMENT_FAILED
-            - COMPLETED
+          $ref: '#/components/schemas/StatusEnum'
       xml:
         name: Order
     AddAddressReq:
@@ -972,7 +942,7 @@ components:
           properties:
             userId:
               type: string
-
+              example: a1b9b31d-e73c-4112-af7c-b68530f38222
       xml:
         name: AddAddressReq
     Address:
@@ -981,27 +951,35 @@ components:
         id:
           description: Order identifier
           type: string
+          example: a731fda1-aaad-42ea-bdbc-a27eeebe2cc0
         number:
           description: house of flat number
           type: string
+          example: 9I-999
         residency:
           description: Socieity or building name
           type: string
+          example: Fraser Suites Le Claridge
         street:
           description: street name
           type: string
+          example: Champs-Elysees
         city:
           description: city name
           type: string
+          example: Paris
         state:
           description: state name
           type: string
+          example: Île-de-France
         country:
           description: country name
           type: string
+          example: France
         pincode:
           description: postal code
           type: string
+          example: '75008'
       xml:
         name: Address
     Card:
@@ -1010,17 +988,22 @@ components:
         id:
           description: Order identifier
           type: string
+          example: 618ffaff-cbcd-48d4-8848-a15601e6725b
         cardNumber:
           description: Card Number
           type: string
+          example: 999-999-999-999
         expires:
           description: Expiration date
           type: string
+          example: 12/28
         cvv:
           description: CVV code
           type: string
+          example: '0000'
         userId:
           type: string
+          example: a1b9b31d-e73c-4112-af7c-b68530f38222
       xml:
         name: Card
     AddCardReq:
@@ -1031,6 +1014,7 @@ components:
           properties:
             userId:
               type: string
+              example: a1b9b31d-e73c-4112-af7c-b68530f38222
       xml:
         name: AddCardReq
     Payment:
@@ -1039,12 +1023,15 @@ components:
         id:
           description: Order identifier
           type: string
+          example: 0a59ba9f-629e-4445-8129-b9bce1985d6a
         authorized:
           description: Flag that specified whether payment is authorized or not
           type: boolean
+          example: true
         message:
           description: Approval or rejection message
           type: string
+          example: Transaction Approval
       xml:
         name: Payment
     Shipment:
@@ -1053,16 +1040,20 @@ components:
         id:
           description: Shipment Identifier
           type: string
+          example: 3fa85f64-5717-4562-b3fc-2c963f66afa6
         carrier:
           description: Shipping Carrier
           type: string
+          example: DHL
         trackingNumber:
           description: Shipping Tracking Number
           type: string
+          example: JD014600006542345678
         estDeliveryDate:
           description: Estimated Delivery Date
           type: string
           format: date
+          example: '2026-04-20'
       xml:
         name: Shipment
     ShippingReq:
@@ -1072,38 +1063,49 @@ components:
         orderId:
           description: Order Identifier
           type: string
+          example: 0a59ba9f-629e-4445-8129-b9bce1985d6a
         address:
           $ref: '#/components/schemas/Address'
         itemCount:
           description: The number of items in the order
           type: integer
           format: int32
+          example: 1
       xml:
         name: ShippingReq
-
     User:
       type: object
       properties:
         id:
           type: string
+          example: a1b9b31d-e73c-4112-af7c-b68530f38222
         username:
           type: string
+          example: scott
         firstName:
           type: string
+          example: Bruce
         lastName:
           type: string
+          example: Scott
         email:
           type: string
+          example: bruce@scott.db
         password:
           type: string
+          example: P@ssw0rd123!
         phone:
           type: string
+          example: '234234234'
         userStatus:
           type: string
+          example: ACTIVE
         addressId:
           type: string
+          example: a731fda1-aaad-42ea-bdbc-a27eeebe2cc0
         cardId:
           type: string
+          example: 618ffaff-cbcd-48d4-8848-a15601e6725b
       xml:
         name: User
     NewOrder:
@@ -1112,6 +1114,7 @@ components:
       properties:
         customerId:
           type: string
+          example: a1b9b31d-e73c-4112-af7c-b68530f38222
         address:
           $ref: '#/components/schemas/Address'
         card:
@@ -1133,19 +1136,24 @@ components:
         orderId:
           description: Order Identification
           type: string
+          example: 0a59ba9f-629e-4445-8129-b9bce1985d6a
         time:
           description: Timestamp when this authorization was created
           type: string
           format: date-time
+          example: '2026-04-13T23:59:60Z'
         authorized:
-          description: Flat that specify whether the payment is authorized
+          description: Flag that specify whether the payment is authorized
           type: boolean
+          example: true
         message:
-          description: Approavl or rejection message
+          description: Approval or rejection message
           type: string
+          example: Approved successfully
         error:
           description: Processing error description, if any
           type: string
+          example: Invalid input
       xml:
         name: Authorization
     PaymentReq:
@@ -1155,6 +1163,7 @@ components:
         orderId:
           description: Order Identifier
           type: string
+          example: 0a59ba9f-629e-4445-8129-b9bce1985d6a
         customer:
           $ref: '#/components/schemas/CustomerInfoOnCard'
         address:
@@ -1163,7 +1172,9 @@ components:
           $ref: '#/components/schemas/Card'
         amount:
           description: Payment amount
-          type: BigDecimal
+          type: number
+          format: decimal
+          example: 38.14
       xml:
         name: PaymentReq
     CustomerInfoOnCard:
@@ -1173,9 +1184,11 @@ components:
         firstName:
           description: Customer first name
           type: string
+          example: Bruce
         lastName:
           description: Customer last name
           type: string
+          example: Scott
       xml:
         name: CustomerInfoOnCard
     Product:
@@ -1185,22 +1198,29 @@ components:
         id:
           description: Product identifier
           type: string
+          example: 03fef6ac-1896-4ce8-bd69-b798f85c6e0b
         name:
           description: Product Name
           type: string
+          example: Influence
         description:
-          description: Prodcut's description
+          description: Product's description
           type: string
+          example: Influence - Psychology of Persuasion. By Robert B. Cialdini Ph.D.
         imageUrl:
           description: Product image's URL
           type: string
+          example: /images/Influence.jpeg
         price:
           description: Product price
-          type: BigDecimal
+          type: number
+          format: decimal
+          example: 99.99
         count:
           description: Product count
           type: integer
           format: int32
+          example: 1
         tag:
           description: Tags associated with the product
           type: array
@@ -1213,39 +1233,15 @@ components:
         id:
           description: Tag identifier
           type: string
+          example: 00000000-b5c6-4896-987c-f30f3678f601
         name:
           description: Tag Name
           type: string
-    SignInReq:
-      description: Request body for Sign-in
-      type: object
-      properties:
-        username:
-          description: username of the User
-          type: string
-        password:
-          description: password of the User
-          type: string
-    SignedInUser:
-      description: Signed-in user information
-      type: object
-      properties:
-        refreshToken:
-          description: Refresh Token
-          type: string
-        accessToken:
-          description: JWT Token aka access token
-          type: string
-        username:
-          description: User Name
-          type: string
-        userId:
-          description: User Identifier
-          type: string
-    RefreshToken:
-      description: Contains the refresh token
-      type: object
-      properties:
-        refreshToken:
-          description: Refresh Token
-          type: string
+          example: book
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - bearerAuth: []

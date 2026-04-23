@@ -1,4 +1,4 @@
-package com.packt.modern.api.controller;
+package com.packt.modern.api.delegate;
 
 import static org.springframework.http.ResponseEntity.accepted;
 import static org.springframework.http.ResponseEntity.notFound;
@@ -7,20 +7,21 @@ import static org.springframework.http.ResponseEntity.ok;
 import com.packt.modern.api.hateoas.AddressRepresentationModelAssembler;
 import com.packt.modern.api.hateoas.CardRepresentationModelAssembler;
 import com.packt.modern.api.hateoas.UserRepresentationModelAssembler;
-import com.packt.modern.api.model.Address;
-import com.packt.modern.api.model.Card;
-import com.packt.modern.api.model.User;
+import com.packt.modern.openapi.api.CustomerApiDelegate;
+import com.packt.modern.openapi.api.model.Address;
+import com.packt.modern.openapi.api.model.Card;
+import com.packt.modern.openapi.api.model.User;
 import com.packt.modern.api.service.UserService;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
 /**
  * @author : github.com/sharmasourabh
  * @project : Chapter06 - Modern API Development with Spring and Spring Boot
  **/
-@Service
+@Component
 @RequiredArgsConstructor
 public class CustomerDelegate implements CustomerApiDelegate {
 

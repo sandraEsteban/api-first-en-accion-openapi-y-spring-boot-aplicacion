@@ -2,8 +2,8 @@ package com.packt.modern.api.service;
 
 import com.packt.modern.api.entity.OrderEntity;
 import com.packt.modern.api.exception.ResourceNotFoundException;
-import com.packt.modern.api.model.NewOrder;
 import com.packt.modern.api.repository.OrderRepository;
+import com.packt.modern.openapi.api.model.NewOrder;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;

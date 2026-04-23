@@ -1,25 +1,26 @@
-package com.packt.modern.api.controller;
+package com.packt.modern.api.delegate;
 
 import static org.springframework.http.ResponseEntity.accepted;
 import static org.springframework.http.ResponseEntity.ok;
 
 import com.packt.modern.api.hateoas.CartRepresentationModelAssembler;
-import com.packt.modern.api.model.Cart;
-import com.packt.modern.api.model.Item;
+import com.packt.modern.openapi.api.model.Cart;
+import com.packt.modern.openapi.api.model.Item;
 import com.packt.modern.api.service.CartService;
+import com.packt.modern.openapi.api.CartApiDelegate;
 import java.util.List;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
 /**
  * @author : github.com/sharmasourabh
  * @project : Chapter06 - Modern API Development with Spring and Spring Boot
  **/
-@Service
+@Component
 @RequiredArgsConstructor
 public class CartsDelegate implements CartApiDelegate {
 
@@ -53,6 +54,7 @@ public class CartsDelegate implements CartApiDelegate {
 
   @Override
   public ResponseEntity<Cart> getCartByCustomerId(String customerId) {
+    log.info("Request for GET customer ID: {}", customerId);
     return ok(assembler.toModel(service.getCartByCustomerId(customerId)));
   }
 

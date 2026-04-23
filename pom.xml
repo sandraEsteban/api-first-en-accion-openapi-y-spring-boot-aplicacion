@@ -18,6 +18,9 @@
         <java.version>17</java.version>
         <openapi-generator.version>7.1.0</openapi-generator.version>
         <springdoc.version>2.5.0</springdoc.version>
+        <swagger-annotations.version>2.2.21</swagger-annotations.version>
+        <openapi.typeMappings>URI=URI,BigDecimal=BigDecimal,EntityModel=EntityModel</openapi.typeMappings>
+        <openapi.importMappings>URI=java.net.URI,BigDecimal=java.math.BigDecimal,EntityModel=org.springframework.hateoas.EntityModel</openapi.importMappings>
     </properties>
 
     <dependencies>
@@ -68,6 +71,12 @@
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
             <version>${springdoc.version}</version>
         </dependency>
+        <dependency>
+            <groupId>io.swagger.core.v3</groupId>
+            <artifactId>swagger-annotations</artifactId>
+            <version>${swagger-annotations.version}</version>
+            <scope>provided</scope>
+        </dependency>
 
         <!-- Dependencias Extra (OpenAPI / XML / JWT) -->
         <dependency>
@@ -84,15 +93,27 @@
             <artifactId>jackson-databind-nullable</artifactId>
             <version>0.2.6</version>
         </dependency>
-        <dependency>
-            <groupId>io.swagger.core.v3</groupId>
-            <artifactId>swagger-annotations</artifactId>
-            <version>2.2.19</version>
-        </dependency>
+        <!-- Removed Auth0 specific JWT dependency -->
+        <!--
         <dependency>
             <groupId>com.auth0</groupId>
             <artifactId>java-jwt</artifactId>
             <version>4.4.0</version>
+        </dependency>
+        -->
+        <dependency>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <version>7.11.0</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
         </dependency>
     </dependencies>
 
@@ -117,32 +138,56 @@
                 <version>${openapi-generator.version}</version>
                 <executions>
                     <execution>
+                        <id>generate-eStore</id>
+                        <phase>generate-sources</phase>
                         <goals>
                             <goal>generate</goal>
                         </goals>
                         <configuration>
-                            <inputSpec>https://ecomm-pj.redocly.app/_bundle/openapi.yaml</inputSpec>
+                            <inputSpec>${project.basedir}/src/main/resources/api/openapi.yaml</inputSpec>
                             <generatorName>spring</generatorName>
                             <configurationFile>${project.basedir}/src/main/resources/api/config.json</configurationFile>
                             <ignoreFileOverride>${project.basedir}/src/main/resources/api/.openapi-generator-ignore</ignoreFileOverride>
-                            <generateApiTests>true</generateApiTests>
-                            <generateModelTests>true</generateModelTests>
-                            <generateSupportingFiles>true</generateSupportingFiles>
-                            <configOptions>
-                                <library>spring-boot</library>
-                                <useSpringBoot3>true</useSpringBoot3>
-                                <delegatePattern>true</delegatePattern>
-                                <useBeanValidation>true</useBeanValidation>
-                                <dateLibrary>java8</dateLibrary>
-                                <generateModels>true</generateModels>
-                                <modelsToGenerate>RefreshToken,SignedInUser</modelsToGenerate>
-                                <serializableModel>true</serializableModel>
-                                <hateoas>true</hateoas>
-                                <useTags>true</useTags>
-                                <documentationProvider>none</documentationProvider>
-                                <apiPackage>com.packt.modern.api.controller</apiPackage>
-                                <modelPackage>com.packt.modern.api.model</modelPackage>
-                            </configOptions>
+                            <supportingFilesToGenerate>ApiUtil.java</supportingFilesToGenerate>
+                            <typeMappings>
+                                <typeMapping>URI=URI</typeMapping>
+                                <typeMapping>EntityModel=EntityModel</typeMapping>
+                            </typeMappings>
+                            <importMappings>
+                                <importMapping>URI=java.net.URI</importMapping>
+                                <importMapping>BigDecimal=java.math.BigDecimal</importMapping>
+                                <importMapping>EntityModel=org.springframework.hateoas.EntityModel</importMapping>
+                            </importMappings>
+                            <output>${project.build.directory}/generated-sources/openapi</output>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <version>3.6.1</version>
+                <executions>
+                    <execution>
+                        <id>add-generated-sources</id>
+                        <phase>generate-sources</phase>
+                        <goals><goal>add-source</goal></goals>
+                        <configuration>
+                            <sources>
+                                <source>${project.build.directory}/generated-sources/openapi</source>
+                            </sources>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>add-generated-resources</id>
+                        <phase>generate-resources</phase>
+                        <goals><goal>add-resource</goal></goals>
+                        <configuration>
+                            <resources>
+                                <resource>
+                                    <directory>${project.build.directory}/generated-sources/openapi/src/main/resources</directory>
+                                </resource>
+                            </resources>
                         </configuration>
                     </execution>
                 </executions>

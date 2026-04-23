@@ -1,4 +1,4 @@
-package com.packt.modern.api.controller;
+package com.packt.modern.api.delegate;
 
 import static org.springframework.http.ResponseEntity.accepted;
 import static org.springframework.http.ResponseEntity.notFound;
@@ -6,21 +6,22 @@ import static org.springframework.http.ResponseEntity.ok;
 import static org.springframework.http.ResponseEntity.status;
 
 import com.packt.modern.api.hateoas.AddressRepresentationModelAssembler;
-import com.packt.modern.api.model.AddAddressReq;
-import com.packt.modern.api.model.Address;
 import com.packt.modern.api.service.AddressService;
+import com.packt.modern.openapi.api.AddressApiDelegate;
+import com.packt.modern.openapi.api.model.AddAddressReq;
+import com.packt.modern.openapi.api.model.Address;
 import java.util.List;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
 /**
  * @author : github.com/sharmasourabh
  * @project : Chapter06 - Modern API Development with Spring and Spring Boot
  **/
-@Service
+@Component
 @RequiredArgsConstructor
 public class AddressDelegate implements AddressApiDelegate {
 

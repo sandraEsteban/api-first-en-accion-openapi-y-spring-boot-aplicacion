@@ -24,7 +24,7 @@ import jakarta.persistence.Table;
  * @project : Chapter06 - Modern API Development with Spring and Spring Boot
  **/
 @Entity
-@Table(name = "user")
+@Table(name = "\"user\"")
 public class UserEntity {
   @Id
   @GeneratedValue

@@ -1,15 +1,30 @@
 {
   "library": "spring-boot",
+  "delegatePattern": true,
+  "interfaceOnly": false,
+  "skipDefaultInterface": false,
+  "performBeanValidation": true,
+  "useTags": true,
+  "useSpringBoot3": true,
+
+  "modelPackage": "com.packt.modern.openapi.api.model",
+  "apiPackage": "com.packt.modern.openapi.api",
+  "invokerPackage": "com.packt.modern.openapi.api",
+
+  "useBeanValidation": true,
+  "useBigDecimal": true,
+  "useJakarta": true,
+  "generateBuilders": true,
+
   "dateLibrary": "java8",
   "hideGenerationTimestamp": true,
-  "modelPackage": "com.packt.modern.api.model",
-  "apiPackage": "com.packt.modern.api",
-  "invokerPackage": "com.packt.modern.api",
+
   "serializableModel": true,
-  "useTags": true,
-  "useGzipFeature" : true,
-  "hateoas": true,
   "withXml": true,
+
+  "hateoas": true,
+  "useGzipFeature": false,
+
   "importMappings": {
     "ResourceSupport":"org.springframework.hateoas.RepresentationModel",
     "Link": "org.springframework.hateoas.Link"

@@ -2,9 +2,9 @@ package com.packt.modern.api.service;
 
 import com.packt.modern.api.entity.CardEntity;
 import com.packt.modern.api.entity.UserEntity;
-import com.packt.modern.api.model.AddCardReq;
 import com.packt.modern.api.repository.CardRepository;
 import com.packt.modern.api.repository.UserRepository;
+import com.packt.modern.openapi.api.model.AddCardReq;
 import java.util.Optional;
 import java.util.UUID;
 import jakarta.validation.Valid;

@@ -8,5 +8,5 @@ import jakarta.validation.constraints.Min;
  * @project : Chapter06 - Modern API Development with Spring and Spring Boot
  **/
 public interface ShipmentService {
-  public Iterable<ShipmentEntity> getShipmentByOrderId(@Min(value = 1L, message = "Invalid product ID.")  String id);
+  Iterable<ShipmentEntity> getShipmentByOrderId(@Min(value = 1L, message = "Invalid product ID.")  String id);
 }

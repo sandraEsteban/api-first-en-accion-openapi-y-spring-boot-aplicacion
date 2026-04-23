@@ -1,7 +1,7 @@
 package com.packt.modern.api.service;
 
 import com.packt.modern.api.entity.AddressEntity;
-import com.packt.modern.api.model.AddAddressReq;
+import com.packt.modern.openapi.api.model.AddAddressReq;
 import java.util.Optional;
 
 /**
@@ -9,8 +9,8 @@ import java.util.Optional;
  * @project : Chapter06 - Modern API Development with Spring and Spring Boot
  **/
 public interface AddressService {
-  public Optional<AddressEntity> createAddress(AddAddressReq addAddressReq);
-  public void deleteAddressesById(String id);
-  public Optional<AddressEntity> getAddressesById(String id);
-  public Iterable<AddressEntity> getAllAddresses();
+  Optional<AddressEntity> createAddress(AddAddressReq addAddressReq);
+  void deleteAddressesById(String id);
+  Optional<AddressEntity> getAddressesById(String id);
+  Iterable<AddressEntity> getAllAddresses();
 }

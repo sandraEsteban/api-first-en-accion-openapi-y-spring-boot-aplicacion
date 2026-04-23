@@ -13,8 +13,7 @@ import java.time.Instant;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.InsufficientAuthenticationException;
 import org.springframework.security.core.AuthenticationException;
@@ -26,9 +25,9 @@ import org.springframework.stereotype.Component;
  * @project : Chapter06 - Modern API Development with Spring and Spring Boot
  **/
 @Component
+@Slf4j
 public class ApiAuthenticationEntryPoint implements AuthenticationEntryPoint {
 
-  private final Logger LOG = LoggerFactory.getLogger(getClass());
   private ObjectMapper mapper;
 
   public ApiAuthenticationEntryPoint(ObjectMapper mapper) {
@@ -39,8 +38,8 @@ public class ApiAuthenticationEntryPoint implements AuthenticationEntryPoint {
   public void commence(HttpServletRequest req,
       HttpServletResponse res, AuthenticationException e)
       throws IOException, ServletException {
-    LOG.info("exception = " + e);
-    LOG.info("exception.getCause() = " + e.getCause());
+    log.info("exception = " + e);
+    log.info("exception.getCause() = " + e.getCause());
     String errorMsg = "";
     if (e instanceof InsufficientAuthenticationException) {
       errorMsg = e.getMessage();
