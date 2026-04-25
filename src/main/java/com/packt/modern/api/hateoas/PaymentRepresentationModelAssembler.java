@@ -1,10 +1,8 @@
 package com.packt.modern.api.hateoas;
 
-import static java.util.stream.Collectors.toList;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 
-import com.packt.modern.api.delegate.PaymentDelegate;
 import com.packt.modern.api.entity.PaymentEntity;
 import com.packt.modern.openapi.api.PaymentApi;
 import com.packt.modern.openapi.api.model.Payment;
@@ -29,7 +27,7 @@ public class PaymentRepresentationModelAssembler extends
    * resource type.
    */
   public PaymentRepresentationModelAssembler() {
-    super(PaymentDelegate.class, Payment.class);
+    super(PaymentApi.class, Payment.class);
   }
 
   /**

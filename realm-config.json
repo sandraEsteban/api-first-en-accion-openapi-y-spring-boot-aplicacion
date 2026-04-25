@@ -1,0 +1,25 @@
+{
+  "realm": "ecomm-realm",
+  "enabled": true,
+  "displayName": "Ecomm Realm",
+  "users": [
+    {
+      "username": "admin",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin123"
+        }
+      ],
+      "realmRoles": ["ADMIN"]
+    }
+  ],
+  "roles": {
+    "realm": [
+      { "name": "ADMIN" },
+      { "name": "USER" },
+      { "name": "CSR" }
+    ]
+  }
+}

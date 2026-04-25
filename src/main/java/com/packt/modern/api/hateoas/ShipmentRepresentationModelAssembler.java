@@ -3,7 +3,6 @@ package com.packt.modern.api.hateoas;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 
-import com.packt.modern.api.delegate.ShipmentDelegate;
 import com.packt.modern.api.entity.ShipmentEntity;
 import com.packt.modern.openapi.api.ShipmentApi;
 import com.packt.modern.openapi.api.model.Shipment;
@@ -28,7 +27,7 @@ public class ShipmentRepresentationModelAssembler extends
    * resource type.
    */
   public ShipmentRepresentationModelAssembler() {
-    super(ShipmentDelegate.class, Shipment.class);
+    super(ShipmentApi.class, Shipment.class);
   }
 
   /**

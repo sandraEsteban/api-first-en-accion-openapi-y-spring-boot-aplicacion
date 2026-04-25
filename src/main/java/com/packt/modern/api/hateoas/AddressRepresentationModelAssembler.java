@@ -3,7 +3,6 @@ package com.packt.modern.api.hateoas;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 
-import com.packt.modern.api.delegate.AddressDelegate;
 import com.packt.modern.api.entity.AddressEntity;
 import com.packt.modern.openapi.api.AddressApi;
 import com.packt.modern.openapi.api.model.Address;
@@ -28,7 +27,7 @@ public class AddressRepresentationModelAssembler extends
    * resource type.
    */
   public AddressRepresentationModelAssembler() {
-    super(AddressDelegate.class, Address.class);
+    super(AddressApi.class, Address.class);
   }
 
   /**

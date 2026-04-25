@@ -3,7 +3,6 @@ package com.packt.modern.api.hateoas;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 
-import com.packt.modern.api.delegate.ProductDelegate;
 import com.packt.modern.api.entity.ProductEntity;
 import com.packt.modern.openapi.api.ProductApi;
 import com.packt.modern.openapi.api.model.Product;
@@ -29,7 +28,7 @@ public class ProductRepresentationModelAssembler extends
    * resource type.
    */
   public ProductRepresentationModelAssembler() {
-    super(ProductDelegate.class, Product.class);
+    super(ProductApi.class, Product.class);
   }
 
   /**
@@ -48,7 +47,8 @@ public class ProductRepresentationModelAssembler extends
     // can be removed once fixed.
     resource.add(linkTo(methodOn(ProductApi.class).getProduct(entity.getId().toString()))
         .withSelfRel());
-    resource.add(linkTo(methodOn(ProductDelegate.class).queryProducts(null, null, 1, 10))
+    resource.add(
+        linkTo(methodOn(ProductApi.class).queryProducts(null, null, 1, 10))
         .withRel("products"));
     return resource;
   }

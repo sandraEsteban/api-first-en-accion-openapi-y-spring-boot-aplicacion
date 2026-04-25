@@ -3,7 +3,6 @@ package com.packt.modern.api.hateoas;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 
-import com.packt.modern.api.delegate.OrderDelegate;
 import com.packt.modern.api.entity.OrderEntity;
 import com.packt.modern.openapi.api.OrderApi;
 import com.packt.modern.openapi.api.model.Order;
@@ -38,7 +37,7 @@ public class OrderRepresentationModelAssembler extends
   public OrderRepresentationModelAssembler(UserRepresentationModelAssembler uAssembler,
       AddressRepresentationModelAssembler aAssembler, CardRepresentationModelAssembler cAssembler,
       ShipmentRepresentationModelAssembler sAssembler, ItemService itemService) {
-    super(OrderDelegate.class, Order.class);
+    super(OrderApi.class, Order.class);
     this.uAssembler = uAssembler;
     this.aAssembler = aAssembler;
     this.cAssembler = cAssembler;

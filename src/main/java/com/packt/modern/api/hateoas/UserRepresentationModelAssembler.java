@@ -3,7 +3,6 @@ package com.packt.modern.api.hateoas;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 
-import com.packt.modern.api.delegate.CustomerDelegate;
 import com.packt.modern.api.entity.UserEntity;
 import com.packt.modern.openapi.api.CustomerApi;
 import com.packt.modern.openapi.api.model.User;
@@ -28,7 +27,7 @@ public class UserRepresentationModelAssembler extends
    * resource type.
    */
   public UserRepresentationModelAssembler() {
-    super(CustomerDelegate.class, User.class);
+    super(CustomerApi.class, User.class);
   }
 
   /**
